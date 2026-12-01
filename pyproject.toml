@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skyborn-cdo"
-version = "2.6.0.3"
+dynamic = ["version"]
 description = "Pre-compiled CDO (Climate Data Operators) binary distributed as a Python package — backend for Skyborn"
 readme = "README.md"
 authors = [{ name = "Qianye Su", email = "suqianye2000@gmail.com" }]
@@ -30,6 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS",
     "Operating System :: Microsoft :: Windows",
@@ -53,6 +54,9 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "skyborn_cdo" = ["bin/*", "bin/**/*", "share/**/*", "lib/*", "lib/**/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "skyborn_cdo.__version__" }
 
 [project.entry-points.console_scripts]
 skyborn-cdo = "skyborn_cdo._cli:main"

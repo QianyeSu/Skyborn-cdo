@@ -49,12 +49,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0
+        run: pip install cibuildwheel==4.3.5
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-manylinux_x86_64 cp310-manylinux_x86_64 cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64"
+          CIBW_BUILD: "cp39-manylinux_x86_64 cp310-manylinux_x86_64 cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64 cp315-manylinux_x86_64"
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
           CIBW_BEFORE_ALL_LINUX: >
             bash {project}/scripts/build_deps_linux.sh &&
@@ -98,7 +98,7 @@ jobs:
   # =========================================================================
   build_macos_arm64:
     name: macOS arm64
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 90
 
     steps:
@@ -111,12 +111,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0
+        run: pip install cibuildwheel==4.3.5
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-macosx_arm64 cp310-macosx_arm64 cp311-macosx_arm64 cp312-macosx_arm64 cp313-macosx_arm64 cp314-macosx_arm64"
+          CIBW_BUILD: "cp39-macosx_arm64 cp310-macosx_arm64 cp311-macosx_arm64 cp312-macosx_arm64 cp313-macosx_arm64 cp314-macosx_arm64 cp315-macosx_arm64"
           CIBW_BEFORE_ALL_MACOS: >
             sudo mkdir -p /opt/cdo-deps /opt/cdo-install &&
             sudo chown -R $(whoami) /opt/cdo-deps /opt/cdo-install &&
@@ -126,7 +126,7 @@ jobs:
             SKYBORN_CDO_BUILD=0
             CDO_DEPS_PREFIX=/opt/cdo-deps
             CDO_INSTALL_PREFIX=/opt/cdo-install
-            MACOSX_DEPLOYMENT_TARGET=14.0
+            MACOSX_DEPLOYMENT_TARGET=15.0
           CIBW_BEFORE_BUILD_MACOS: >
             mkdir -p {project}/src/skyborn_cdo/bin &&
             cp /opt/cdo-install/bin/cdo {project}/src/skyborn_cdo/bin/ &&
@@ -167,22 +167,22 @@ jobs:
 
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gcc-fortran
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-zlib
-            mingw-w64-x86_64-hdf5
-            mingw-w64-x86_64-netcdf
-            mingw-w64-x86_64-fftw
-            mingw-w64-x86_64-proj
-            mingw-w64-x86_64-eccodes
-            mingw-w64-x86_64-libtool
-            mingw-w64-x86_64-autotools
-            mingw-w64-x86_64-python
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-hdf5
+            mingw-w64-ucrt-x86_64-netcdf
+            mingw-w64-ucrt-x86_64-fftw
+            mingw-w64-ucrt-x86_64-proj
+            mingw-w64-ucrt-x86_64-eccodes
+            mingw-w64-ucrt-x86_64-libtool
+            mingw-w64-ucrt-x86_64-autotools
+            mingw-w64-ucrt-x86_64-python
             make
             autoconf
             automake
@@ -208,14 +208,14 @@ jobs:
       - name: Build CDO dependencies (MSYS2)
         shell: msys2 {0}
         run: |
-          export CDO_DEPS_PREFIX=/mingw64
+          export CDO_DEPS_PREFIX=/ucrt64
           bash scripts/build_deps_windows.sh
 
       - name: Build CDO (MSYS2)
         shell: msys2 {0}
         run: |
           export CDO_SOURCE_DIR=$(pwd)/vendor/cdo
-          export CDO_DEPS_PREFIX=/mingw64
+          export CDO_DEPS_PREFIX=/ucrt64
           export CDO_INSTALL_PREFIX=/opt/cdo-install
           bash scripts/build_cdo_windows.sh
 
@@ -227,24 +227,24 @@ jobs:
           cp /opt/cdo-install/bin/cdo.exe src/skyborn_cdo/bin/
 
           # Copy required MinGW runtime DLLs
-          DLLS=$(ldd /opt/cdo-install/bin/cdo.exe | grep mingw64 | awk '{print $3}')
+          DLLS=$(ldd /opt/cdo-install/bin/cdo.exe | grep ucrt64 | awk '{print $3}')
           for dll in $DLLS; do
             cp "$dll" src/skyborn_cdo/bin/
           done
 
           # Copy data files (eccodes definitions needed on Windows — no MEMFS)
           mkdir -p src/skyborn_cdo/share
-          if [ -d /mingw64/share/eccodes ]; then
-            cp -r /mingw64/share/eccodes src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/eccodes ]; then
+            cp -r /ucrt64/share/eccodes src/skyborn_cdo/share/
           fi
           if [ -d /opt/cdo-install/share/eccodes ]; then
             cp -r /opt/cdo-install/share/eccodes src/skyborn_cdo/share/
           fi
-          if [ -d /mingw64/share/proj ]; then
-            cp -r /mingw64/share/proj src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/proj ]; then
+            cp -r /ucrt64/share/proj src/skyborn_cdo/share/
           fi
-          if [ -d /mingw64/share/udunits ]; then
-            cp -r /mingw64/share/udunits src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/udunits ]; then
+            cp -r /ucrt64/share/udunits src/skyborn_cdo/share/
           fi
 
           # Strip debug symbols from binaries and DLLs
@@ -262,12 +262,12 @@ jobs:
           du -sh src/skyborn_cdo/bin/ src/skyborn_cdo/share/ 2>/dev/null || true
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0 delvewheel
+        run: pip install cibuildwheel==4.3.5 delvewheel
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-win_amd64 cp310-win_amd64 cp311-win_amd64 cp312-win_amd64 cp313-win_amd64 cp314-win_amd64"
+          CIBW_BUILD: "cp39-win_amd64 cp310-win_amd64 cp311-win_amd64 cp312-win_amd64 cp313-win_amd64 cp314-win_amd64 cp315-win_amd64"
           # CDO binaries already copied into package, skip build step
           CIBW_ENVIRONMENT_WINDOWS: >
             SKYBORN_CDO_BUILD=0
@@ -314,8 +314,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-14, windows-latest]
-        python-version: ["3.9", "3.10", "3.12"]
+        os: [ubuntu-24.04, macos-15, windows-latest]
+        python-version: ["3.9", "3.10", "3.12", "3.15"]
 
     steps:
       - uses: actions/checkout@v7
