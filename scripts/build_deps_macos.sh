@@ -47,7 +47,7 @@ export PKG_CONFIG_PATH="${PREFIX}/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
 export DYLD_LIBRARY_PATH="${PREFIX}/lib:${DYLD_LIBRARY_PATH:-}"
 export CFLAGS="-fPIC -O2 -arch ${ARCH}"
 export CXXFLAGS="-fPIC -O2 -arch ${ARCH}"
-export LDFLAGS="-L${PREFIX}/lib -arch ${ARCH}"
+export LDFLAGS="-L${PREFIX}/lib -arch ${ARCH} -Wl,-headerpad_max_install_names"
 export CPPFLAGS="-I${PREFIX}/include"
 export CMAKE_OSX_ARCHITECTURES="${ARCH}"
 
@@ -120,7 +120,8 @@ cmake .. \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_OSX_ARCHITECTURES="${ARCH}" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}"
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-headerpad_max_install_names"
 make -j"${JOBS}"
 make install
 echo "--- libaec installed ---"
@@ -156,7 +157,7 @@ download_archive "netcdf-c-${NETCDF_VERSION}.tar.gz" \
     "https://downloads.unidata.ucar.edu/netcdf-c/${NETCDF_VERSION}/netcdf-c-${NETCDF_VERSION}.tar.gz"
 tar xf "netcdf-c-${NETCDF_VERSION}.tar.gz"
 cd "netcdf-c-${NETCDF_VERSION}"
-CPPFLAGS="-I${PREFIX}/include" LDFLAGS="-L${PREFIX}/lib -arch ${ARCH}" \
+CPPFLAGS="-I${PREFIX}/include" LDFLAGS="-L${PREFIX}/lib -arch ${ARCH} -Wl,-headerpad_max_install_names" \
     ./configure \
     --prefix="${PREFIX}" \
     --enable-shared \
@@ -195,7 +196,8 @@ cmake .. \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_OSX_ARCHITECTURES="${ARCH}" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}"
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-headerpad_max_install_names"
 make -j"${JOBS}"
 make install
 echo "--- ecCodes installed ---"
@@ -223,7 +225,8 @@ cmake .. \
     -DENABLE_CURL=OFF \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DCMAKE_OSX_ARCHITECTURES="${ARCH}" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}"
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET}" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-headerpad_max_install_names"
 make -j"${JOBS}"
 make install
 echo "--- PROJ installed ---"

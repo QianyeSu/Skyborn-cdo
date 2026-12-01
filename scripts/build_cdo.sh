@@ -68,9 +68,9 @@ export LD_LIBRARY_PATH="${DEPS_PREFIX}/lib:${DEPS_PREFIX}/lib64:${LD_LIBRARY_PAT
 
 echo "[skyborn-cdo] Configuring CDO..."
 
-# Build rpath flag: use @loader_path on macOS, $ORIGIN on Linux
+# Build rpath flag: use @loader_path on macOS (with max headerpad for delocate), $ORIGIN on Linux
 if [[ "$(uname)" == "Darwin" ]]; then
-    RPATH_FLAG="-Wl,-rpath,@loader_path/../lib"
+    RPATH_FLAG="-Wl,-rpath,@loader_path/../lib -Wl,-headerpad_max_install_names"
 else
     RPATH_FLAG='-Wl,-rpath,$ORIGIN/../lib'
 fi
