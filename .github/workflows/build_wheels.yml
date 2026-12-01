@@ -49,12 +49,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0
+        run: pip install cibuildwheel==4.3.5
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-manylinux_x86_64 cp310-manylinux_x86_64 cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64"
+          CIBW_BUILD: "cp39-manylinux_x86_64 cp310-manylinux_x86_64 cp311-manylinux_x86_64 cp312-manylinux_x86_64 cp313-manylinux_x86_64 cp314-manylinux_x86_64 cp315-manylinux_x86_64"
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
           CIBW_BEFORE_ALL_LINUX: >
             bash {project}/scripts/build_deps_linux.sh &&
@@ -111,12 +111,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0
+        run: pip install cibuildwheel==4.3.5
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-macosx_arm64 cp310-macosx_arm64 cp311-macosx_arm64 cp312-macosx_arm64 cp313-macosx_arm64 cp314-macosx_arm64"
+          CIBW_BUILD: "cp39-macosx_arm64 cp310-macosx_arm64 cp311-macosx_arm64 cp312-macosx_arm64 cp313-macosx_arm64 cp314-macosx_arm64 cp315-macosx_arm64"
           CIBW_BEFORE_ALL_MACOS: >
             sudo mkdir -p /opt/cdo-deps /opt/cdo-install &&
             sudo chown -R $(whoami) /opt/cdo-deps /opt/cdo-install &&
@@ -262,12 +262,12 @@ jobs:
           du -sh src/skyborn_cdo/bin/ src/skyborn_cdo/share/ 2>/dev/null || true
 
       - name: Install cibuildwheel
-        run: pip install cibuildwheel==3.4.0 delvewheel
+        run: pip install cibuildwheel==4.3.5 delvewheel
 
       - name: Build wheels
         run: python -m cibuildwheel --output-dir wheelhouse
         env:
-          CIBW_BUILD: "cp39-win_amd64 cp310-win_amd64 cp311-win_amd64 cp312-win_amd64 cp313-win_amd64 cp314-win_amd64"
+          CIBW_BUILD: "cp39-win_amd64 cp310-win_amd64 cp311-win_amd64 cp312-win_amd64 cp313-win_amd64 cp314-win_amd64 cp315-win_amd64"
           # CDO binaries already copied into package, skip build step
           CIBW_ENVIRONMENT_WINDOWS: >
             SKYBORN_CDO_BUILD=0
@@ -315,7 +315,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-14, windows-latest]
-        python-version: ["3.9", "3.10", "3.12"]
+        python-version: ["3.9", "3.10", "3.12", "3.15"]
 
     steps:
       - uses: actions/checkout@v7
