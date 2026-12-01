@@ -167,22 +167,22 @@ jobs:
 
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gcc-fortran
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-zlib
-            mingw-w64-x86_64-hdf5
-            mingw-w64-x86_64-netcdf
-            mingw-w64-x86_64-fftw
-            mingw-w64-x86_64-proj
-            mingw-w64-x86_64-eccodes
-            mingw-w64-x86_64-libtool
-            mingw-w64-x86_64-autotools
-            mingw-w64-x86_64-python
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-hdf5
+            mingw-w64-ucrt-x86_64-netcdf
+            mingw-w64-ucrt-x86_64-fftw
+            mingw-w64-ucrt-x86_64-proj
+            mingw-w64-ucrt-x86_64-eccodes
+            mingw-w64-ucrt-x86_64-libtool
+            mingw-w64-ucrt-x86_64-autotools
+            mingw-w64-ucrt-x86_64-python
             make
             autoconf
             automake
@@ -208,14 +208,14 @@ jobs:
       - name: Build CDO dependencies (MSYS2)
         shell: msys2 {0}
         run: |
-          export CDO_DEPS_PREFIX=/mingw64
+          export CDO_DEPS_PREFIX=/ucrt64
           bash scripts/build_deps_windows.sh
 
       - name: Build CDO (MSYS2)
         shell: msys2 {0}
         run: |
           export CDO_SOURCE_DIR=$(pwd)/vendor/cdo
-          export CDO_DEPS_PREFIX=/mingw64
+          export CDO_DEPS_PREFIX=/ucrt64
           export CDO_INSTALL_PREFIX=/opt/cdo-install
           bash scripts/build_cdo_windows.sh
 
@@ -227,24 +227,24 @@ jobs:
           cp /opt/cdo-install/bin/cdo.exe src/skyborn_cdo/bin/
 
           # Copy required MinGW runtime DLLs
-          DLLS=$(ldd /opt/cdo-install/bin/cdo.exe | grep mingw64 | awk '{print $3}')
+          DLLS=$(ldd /opt/cdo-install/bin/cdo.exe | grep ucrt64 | awk '{print $3}')
           for dll in $DLLS; do
             cp "$dll" src/skyborn_cdo/bin/
           done
 
           # Copy data files (eccodes definitions needed on Windows — no MEMFS)
           mkdir -p src/skyborn_cdo/share
-          if [ -d /mingw64/share/eccodes ]; then
-            cp -r /mingw64/share/eccodes src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/eccodes ]; then
+            cp -r /ucrt64/share/eccodes src/skyborn_cdo/share/
           fi
           if [ -d /opt/cdo-install/share/eccodes ]; then
             cp -r /opt/cdo-install/share/eccodes src/skyborn_cdo/share/
           fi
-          if [ -d /mingw64/share/proj ]; then
-            cp -r /mingw64/share/proj src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/proj ]; then
+            cp -r /ucrt64/share/proj src/skyborn_cdo/share/
           fi
-          if [ -d /mingw64/share/udunits ]; then
-            cp -r /mingw64/share/udunits src/skyborn_cdo/share/
+          if [ -d /ucrt64/share/udunits ]; then
+            cp -r /ucrt64/share/udunits src/skyborn_cdo/share/
           fi
 
           # Strip debug symbols from binaries and DLLs
