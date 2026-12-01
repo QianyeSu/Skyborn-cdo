@@ -73,7 +73,7 @@ download_archive() {
     local url
     for url in "$@"; do
         echo "Downloading ${output} from ${url}"
-        if curl --retry 5 --retry-delay 2 --retry-all-errors --connect-timeout 20 -fL "${url}" -o "${output}"; then
+        if curl --retry 5 --retry-delay 2 --connect-timeout 20 -fL "${url}" -o "${output}"; then
             return 0
         fi
     done
