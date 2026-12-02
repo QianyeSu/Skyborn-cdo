@@ -2,7 +2,7 @@
 
 Pre-compiled [CDO (Climate Data Operators)](https://code.mpimet.mpg.de/projects/cdo) distributed as a pip-installable Python package.
 
-This is a backend module for [Skyborn](https://github.com/QianyeSu/Skyborn) — an atmospheric science research toolkit.
+This is a backend module for [Skyborn](https://github.com/skyborn-org/Skyborn) — an atmospheric science research toolkit.
 
 ### About CDO 2.6.0
 
@@ -1665,7 +1665,7 @@ Import: `from skyborn_cdo import CdoError`
 ## Development
 
 ```bash
-git clone --recurse-submodules https://github.com/QianyeSu/skyborn-cdo.git
+git clone --recurse-submodules https://github.com/skyborn-org/Skyborn-cdo.git
 cd skyborn-cdo
 pip install -e ".[test]"
 pytest tests/

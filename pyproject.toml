@@ -37,9 +37,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/QianyeSu/Skyborn"
-Repository = "https://github.com/QianyeSu/skyborn-cdo"
-Issues = "https://github.com/QianyeSu/skyborn-cdo/issues"
+Homepage = "https://github.com/skyborn-org/Skyborn"
+Repository = "https://github.com/skyborn-org/Skyborn-cdo"
+Issues = "https://github.com/skyborn-org/Skyborn-cdo/issues"
 Documentation = "https://code.mpimet.mpg.de/projects/cdo"
 
 [project.optional-dependencies]
